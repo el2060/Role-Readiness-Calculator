@@ -265,8 +265,8 @@
             <h2 style="color: #002147; margin: 0 0 8px; font-size: 24px; text-align: center;">Select Grade</h2>
             <p style="color: #64748b; margin: 0 0 24px; text-align: center;">Please select the current grade level.</p>
             <p id="rr-modal-warning" style="color: #b91c1c; margin: 0 0 24px; font-size: 13px; text-align: center; background: #fef2f2; padding: 8px 12px; border-radius: 8px; width: 100%; display: none;">Note: Changing your level will reset any current progress.</p>
-            <button class="rr-entry-btn" data-level="IPX8">IPX8 and below</button>
-            <button class="rr-entry-btn" data-level="IPX9">IPX9 and above</button>
+            <button class="rr-entry-btn" data-level="IPX6-7">IPX6-7</button>
+            <button class="rr-entry-btn" data-level="IPX8-9">IPX8-9</button>
             <div style="text-align: center;">
               <button id="rr-modal-back-step" style="margin-top: 16px; background: transparent; color: #64748b; font-size: 14px; text-decoration: underline; cursor: pointer; border: none; font-weight: 500;">Go Back</button>
             </div>
@@ -378,7 +378,7 @@
         var activeCategories = [];
         var activeRoCategories = [];
 
-        var categoriesIpx8Below = [
+        var categoriesIpx6To7 = [
           {
             id: 'curriculum', title: 'Curriculum', shortTitle: 'Curriculum',
             questions: [
@@ -419,7 +419,7 @@
           }
         ];
 
-        var categoriesIpx9Above = [
+        var categoriesIpx8To9 = [
           {
             id: 'curriculum9', title: 'Curriculum Design', shortTitle: 'Curriculum',
             questions: [
@@ -467,7 +467,7 @@
 
 
         
-        var roCategoriesIpx8Below = [
+        var roCategoriesIpx6To7 = [
           {
             id: 'innovation', title: 'A Track Record of Innovation',
             indicators: [
@@ -505,7 +505,7 @@
           }
         ];
 
-        var roCategoriesIpx9Above = [
+        var roCategoriesIpx8To9 = [
           {
             id: 'curriculum9_ro', title: 'Curriculum Design',
             indicators: [
@@ -596,9 +596,9 @@
           
           currentIpxLevel = level;
           hasStarted = true;
-          var isAdvanced = level === 'IPX9' || level === 'IPX10+';
-          activeCategories = isAdvanced ? categoriesIpx9Above : categoriesIpx8Below;
-          activeRoCategories = isAdvanced ? roCategoriesIpx9Above : roCategoriesIpx8Below;
+          var isAdvanced = level === 'IPX8-9';
+          activeCategories = isAdvanced ? categoriesIpx8To9 : categoriesIpx6To7;
+          activeRoCategories = isAdvanced ? roCategoriesIpx8To9 : roCategoriesIpx6To7;
           
           var totalSelf = activeCategories.reduce(function(acc, cat) { return acc + cat.questions.length; }, 0);
           var totalRo = activeRoCategories.reduce(function(acc, cat) { return acc + cat.indicators.length; }, 0);
@@ -626,9 +626,9 @@
         }
         
         // Initial silent render to populate the background
-        currentIpxLevel = 'IPX8';
-        activeCategories = categoriesIpx8Below;
-        activeRoCategories = roCategoriesIpx8Below;
+        currentIpxLevel = 'IPX6-7';
+        activeCategories = categoriesIpx6To7;
+        activeRoCategories = roCategoriesIpx6To7;
         selfScores = new Array(13).fill(0);
         roScores = new Array(20).fill(false);
         renderSelfQuestions();
@@ -757,7 +757,7 @@
             selfMessage.style.display = 'block';
             selfMessage.style.color = '#002147';
             selfMessage.style.fontWeight = '600';
-            var isAdvanced = currentIpxLevel === 'IPX9' || currentIpxLevel === 'IPX10+';
+            var isAdvanced = currentIpxLevel === 'IPX8-9';
             if (isAdvanced) {
               if (totalScore < 45) {
                 selfMessage.textContent = 'You are building capabilities. Continue to hone your skills and seek mentorship to further develop your competencies for the ES role.';
